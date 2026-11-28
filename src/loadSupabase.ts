@@ -84,7 +84,23 @@ function toRow(m: Medicine, refreshId: number, now: string) {
 // ---------- main ----------
 async function main() {
   const file = await latestMedicinesFile();
-  const medicines: Medicine[] = JSON.parse(await readFile(file, "utf8"));
+  const parsed = JSON.parse(await readFile(file, "utf8"));
+
+  // buildMedicines may save a bare list or { ..., medicines: [...] }. Accept both.
+  const medicines: Medicine[] = Array.isArray(parsed)
+    ? parsed
+    : (parsed.medicines ?? parsed.data ?? []);
+
+  // A load that finds almost nothing is broken, not "successful".
+  const MIN_EXPECTED = 5000;
+  if (!Array.isArray(medicines) || medicines.length < MIN_EXPECTED) {
+    console.error(
+      `Expected at least ${MIN_EXPECTED} medicines in ${file}, found ${medicines.length ?? 0}.`,
+      "Top-level keys:",
+      Array.isArray(parsed) ? "(array)" : Object.keys(parsed),
+    );
+    process.exit(1);
+  }
   console.log(`Loading ${medicines.length} medicines from ${file}`);
 
   // 1. Record that a load has started.
