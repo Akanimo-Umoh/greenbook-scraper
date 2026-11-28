@@ -10,7 +10,8 @@
     "medicines": "tsx src/buildMedicines.ts",
     "export": "tsx src/exportForUse.ts",
     "excel": "tsx src/exportExcel.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "load": "tsx --env-file=.env src/loadSupabase.ts"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +31,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "exceljs": "^4.4.0"
   }
 }
