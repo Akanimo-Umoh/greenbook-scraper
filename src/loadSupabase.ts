@@ -128,15 +128,25 @@ async function main() {
       );
     }
 
-    // 3. Mark the load as successful.
-    await supabase
+    // 3a. Count what's really in the table, not what we think we sent.
+    const { count, error: countError } = await supabase
+      .from("medicines")
+      .select("*", { count: "exact", head: true });
+    if (countError) throw countError;
+    if ((count ?? 0) < MIN_EXPECTED) {
+      throw new Error(`Only ${count} medicines in the table after loading.`);
+    }
+
+    // 3b. Mark the load as successful.
+    const { error: finishError } = await supabase
       .from("data_refreshes")
       .update({
         status: "success",
         finished_at: new Date().toISOString(),
-        medicines_total: medicines.length,
+        medicines_total: count,
       })
       .eq("id", refreshId);
+    if (finishError) throw finishError;
 
     console.log(`Done. Load #${refreshId} succeeded.`);
     if (unparsedDates > 0) {
