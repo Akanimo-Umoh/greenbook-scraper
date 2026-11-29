@@ -11,7 +11,9 @@
     "export": "tsx src/exportForUse.ts",
     "excel": "tsx src/exportExcel.ts",
     "typecheck": "tsc",
-    "load": "tsx --env-file=.env src/loadSupabase.ts"
+    "load": "tsx --env-file=.env src/loadSupabase.ts",
+    "load:ci": "tsx src/loadSupabase.ts",
+    "refresh:ci": "pnpm scrape && pnpm medicines && pnpm load:ci"
   },
   "keywords": [],
   "author": "",
