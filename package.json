@@ -13,7 +13,8 @@
     "typecheck": "tsc",
     "load": "tsx --env-file=.env src/loadSupabase.ts",
     "load:ci": "tsx src/loadSupabase.ts",
-    "refresh:ci": "pnpm scrape && pnpm medicines && pnpm load:ci"
+    "refresh:ci": "pnpm scrape && pnpm medicines && pnpm load:ci",
+    "refresh:local": "pnpm scrape && pnpm medicines && pnpm export && pnpm excel"
   },
   "keywords": [],
   "author": "",
