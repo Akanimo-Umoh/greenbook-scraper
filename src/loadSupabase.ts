@@ -143,7 +143,7 @@ async function main() {
       .update({
         status: "success",
         finished_at: new Date().toISOString(),
-        medicines_total: count,
+        medicines_total: medicines.length,
       })
       .eq("id", refreshId);
     if (finishError) throw finishError;
