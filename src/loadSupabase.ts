@@ -103,6 +103,25 @@ async function main() {
   }
   console.log(`Loading ${medicines.length} medicines from ${file}`);
 
+  // Compare with the last successful load: NAFDAC changes a little each day, not by 10%.
+  const { data: last, error: lastError } = await supabase
+    .from("data_refreshes")
+    .select("medicines_total")
+    .eq("status", "success")
+    .order("finished_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (lastError) throw lastError;
+
+  const previous = last?.medicines_total ?? 0;
+  if (previous > 0 && medicines.length < previous * 0.9) {
+    console.error(
+      `Only ${medicines.length} medicines, down from ${previous} in the last load (more than 10% drop).`,
+      "Probably a broken scrape, so nothing was loaded.",
+    );
+    process.exit(1);
+  }
+
   // 1. Record that a load has started.
   const { data: refresh, error: startError } = await supabase
     .from("data_refreshes")

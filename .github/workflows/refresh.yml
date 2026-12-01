@@ -4,7 +4,7 @@ on:
   schedule:
     # Monday and Thursday at 02:17 UTC (03:17 in Lagos).
     # Odd minute on purpose: on-the-hour slots are busy and often delayed.
-    - cron: "17 2 * * 1,4"
+    - cron: "17 2 * * *" # every day at 02:17 UTC (03:17 in Lagos)
   # Adds a "Run workflow" button so you can refresh by hand any time.
   workflow_dispatch:
 
